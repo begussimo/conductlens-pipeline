@@ -60,6 +60,11 @@ dbt-bq: ## dbt build on BigQuery (snapshot disabled in-project)
 dbt-docs: ## generate and serve dbt docs for the default target
 	$(LOADENV); $(DBT) docs generate $(DBTDIRS) && $(DBT) docs serve $(DBTDIRS)
 
+dbt-docs-static: ## export dbt docs as one static HTML file into docs/dbt_docs/ (committed copy)
+	$(LOADENV); $(DBT) docs generate --static --target dbx $(DBTDIRS)
+	mkdir -p docs/dbt_docs
+	cp dbt/target/static_index.html docs/dbt_docs/index.html
+
 test: ## pytest + dbt parse on both targets
 	$(LOADENV)
 	$(VENV)/bin/pytest -q
